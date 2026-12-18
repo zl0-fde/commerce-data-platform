@@ -1,0 +1,2 @@
+# Python csv writes CRLF on every OS; keep checked-out outputs identical to a fresh run.
+data/output/**/*.csv text eol=crlf

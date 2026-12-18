@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" role="img" aria-labelledby="title description">
+  <title id="title">Sales entity-relationship diagram</title>
+  <desc id="description">Member one to zero or many sales orders; sales order one to zero or many order items; item one to zero or many order items; manufacturer one to zero or many items.</desc>
+  <rect width="1200" height="310" fill="#ffffff"/>
+  <text x="24" y="38" fill="#172033" font-family="Arial, sans-serif" font-size="22" font-weight="700">Sales model</text>
+
+  <g fill="#ffffff" stroke="#49617e" stroke-width="2">
+    <rect x="20" y="74" width="175" height="145" rx="7"/>
+    <rect x="260" y="74" width="180" height="170" rx="7"/>
+    <rect x="505" y="74" width="195" height="210" rx="7"/>
+    <rect x="765" y="74" width="175" height="210" rx="7"/>
+    <rect x="1005" y="74" width="175" height="145" rx="7"/>
+  </g>
+  <g fill="#e7f0fc">
+    <path d="M27 74h161a7 7 0 0 1 7 7v36H20V81a7 7 0 0 1 7-7z"/>
+    <path d="M267 74h166a7 7 0 0 1 7 7v36H260V81a7 7 0 0 1 7-7z"/>
+    <path d="M512 74h181a7 7 0 0 1 7 7v36H505V81a7 7 0 0 1 7-7z"/>
+    <path d="M772 74h161a7 7 0 0 1 7 7v36H765V81a7 7 0 0 1 7-7z"/>
+    <path d="M1012 74h161a7 7 0 0 1 7 7v36h-175V81a7 7 0 0 1 7-7z"/>
+  </g>
+  <g fill="#172033" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="34" y="102">member</text>
+    <text x="274" y="102">sales_order</text>
+    <text x="519" y="102">order_item</text>
+    <text x="779" y="102">item</text>
+    <text x="1019" y="102">manufacturer</text>
+  </g>
+  <g fill="#25364d" font-family="Arial, sans-serif" font-size="15">
+    <text x="34" y="146">PK  member_id</text>
+    <text x="34" y="172">FK+UK application_id</text>
+    <text x="274" y="146">PK  order_id</text>
+    <text x="274" y="172">FK  member_id</text>
+    <text x="274" y="198">status</text>
+    <text x="519" y="146">PK  order_id + item_id</text>
+    <text x="519" y="172">FK  both IDs</text>
+    <text x="519" y="198">quantity</text>
+    <text x="519" y="224">unit_price</text>
+    <text x="519" y="250">unit_weight_kg</text>
+    <text x="779" y="146">PK  item_id</text>
+    <text x="779" y="172">FK  manufacturer_id</text>
+    <text x="779" y="198">item_name</text>
+    <text x="779" y="224">cost</text>
+    <text x="779" y="250">weight_kg</text>
+    <text x="1019" y="146">PK  manufacturer_id</text>
+    <text x="1019" y="172">manufacturer_name</text>
+  </g>
+  <g stroke="#49617e" stroke-width="2">
+    <line x1="195" y1="176" x2="260" y2="176"/>
+    <line x1="440" y1="176" x2="505" y2="176"/>
+    <line x1="700" y1="176" x2="765" y2="176"/>
+    <line x1="940" y1="176" x2="1005" y2="176"/>
+  </g>
+  <g fill="#172033" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="227.5" y="157">1 : 0..N</text>
+    <text x="472.5" y="157">1 : 0..N</text>
+    <text x="732.5" y="157">0..N : 1</text>
+    <text x="972.5" y="157">0..N : 1</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 225" role="img" aria-labelledby="title description">
+  <title id="title">Application-to-member entity relationship</title>
+  <desc id="description">Each successful membership application can become zero or one member; every member is linked to exactly one application.</desc>
+  <rect width="780" height="225" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#49617e" stroke-width="2">
+    <rect x="22" y="38" width="305" height="155" rx="7"/>
+    <rect x="455" y="38" width="305" height="155" rx="7"/>
+  </g>
+  <g fill="#e7f0fc">
+    <path d="M29 38h291a7 7 0 0 1 7 7v37H22V45a7 7 0 0 1 7-7z"/>
+    <path d="M462 38h291a7 7 0 0 1 7 7v37H455V45a7 7 0 0 1 7-7z"/>
+  </g>
+  <g fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="38" y="67">membership_application</text>
+    <text x="471" y="67">member</text>
+  </g>
+  <g fill="#25364d" font-family="Arial, sans-serif" font-size="16">
+    <text x="38" y="111">PK  application_id</text>
+    <text x="38" y="139">membership_id may repeat</text>
+    <text x="471" y="111">PK  member_id</text>
+    <text x="471" y="139">FK+UK application_id</text>
+  </g>
+  <line x1="327" y1="136" x2="455" y2="136" stroke="#49617e" stroke-width="2"/>
+  <text x="391" y="119" fill="#172033" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">1 : 0..1</text>
+</svg>

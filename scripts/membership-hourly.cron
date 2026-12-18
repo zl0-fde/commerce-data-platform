@@ -1,0 +1,2 @@
+REPO=/absolute/path/to/commerce-data-platform
+5 * * * * cd "$REPO" && "$REPO/.venv-linux/bin/python" -m membership_pipeline.hourly >> "$REPO/data/cron.log" 2>&1

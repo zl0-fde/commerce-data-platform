@@ -1,0 +1,27 @@
+# Python environments and tooling
+.venv/
+.venv-linux/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Container runtime data
+postgres-data/
+
+# Local hourly simulation data
+data/.simulation/
+data/cron.log

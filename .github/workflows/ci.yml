@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Sample batch output is reproducible
+        run: |
+          python -m membership_pipeline --input-dir data/input/sample --output-dir data/output --batch-id sample
+          git diff --exit-code -- data/output
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: commerce
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 3s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGDATABASE: commerce
+      PGPASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[db]"
+      - name: Apply schema and access control
+        run: |
+          psql -v ON_ERROR_STOP=1 -f db/schema.sql
+          psql -v ON_ERROR_STOP=1 -f db/access_control.sql
+      - name: Load members twice (second load must be a no-op)
+        run: |
+          python -m membership_pipeline.member_store --port 5432 --input data/output/successful/sample.csv
+          python -m membership_pipeline.member_store --port 5432 --input data/output/successful/sample.csv
+          test "$(psql -tAc 'SELECT COUNT(*) FROM commerce.member')" = "526"
+      - name: Seed demo sales and run analytics queries as the analytics role
+        run: |
+          psql -v ON_ERROR_STOP=1 -f db/seed/demo_sales.sql
+          psql -v ON_ERROR_STOP=1 -c "SET ROLE commerce_analytics" -f db/queries/top_10_members_by_spending.sql
+          psql -v ON_ERROR_STOP=1 -c "SET ROLE commerce_analytics" -f db/queries/top_3_items_by_purchase_frequency.sql
